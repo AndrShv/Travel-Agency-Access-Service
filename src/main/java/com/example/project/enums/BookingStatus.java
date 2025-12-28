@@ -1,4 +1,5 @@
 package com.example.project.enums;
 
-public class BookingStatus {
+public enum BookingStatus {
+    NEW, PAID, CONFIRMED, CANCELLED, IN_CART
 }
