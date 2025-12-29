@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
-@FeignClient(name = "booking-service")
+@FeignClient(name = "booking-service", url = "${BOOKING_SERVICE_URL}")
 public interface BookingClient {
 
     @GetMapping("/internal/bookings")

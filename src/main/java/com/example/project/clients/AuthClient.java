@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
-@FeignClient(name = "auth-service")
+@FeignClient(name = "auth-service", url = "${AUTH_SERVICE_URL}")
 public interface AuthClient {
 
     @GetMapping("/internal/users")

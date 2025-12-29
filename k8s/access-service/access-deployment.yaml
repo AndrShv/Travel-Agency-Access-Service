@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: access-service-1-5
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: access-service-1-5
+  template:
+    metadata:
+      labels:
+        app: access-service-1-5
+    spec:
+      containers:
+        - name: access-service
+          image: access-service-1-5:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8085
+          env:
+            - name: SERVER_PORT
+              value: "8085"
+            - name: AUTH_SERVICE_URL
+              value: http://auth-service-1-8:8081
