@@ -10,14 +10,14 @@ import java.util.UUID;
 @FeignClient(name = "auth-service", url = "${AUTH_SERVICE_URL}")
 public interface AuthClient {
 
-    @GetMapping("/internal/users")
+    @GetMapping("/api/users")
     List<UserDTO> getAllUsers();
 
-    @PutMapping("/internal/users/{id}/role")
+    @PutMapping("/api/users/{id}/role")
     void changeRole(@PathVariable UUID id,
                     @RequestParam String role);
 
-    @DeleteMapping("/internal/users/{id}")
+    @DeleteMapping("/api/users/{id}")
     void deleteUser(@PathVariable UUID id);
 }
 
