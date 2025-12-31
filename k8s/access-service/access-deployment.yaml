@@ -1,20 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: access-service-2-5
+  name: access-service-2-6
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: access-service-2-5
+      app: access-service-2-6
   template:
     metadata:
       labels:
-        app: access-service-2-5
+        app: access-service-2-6
     spec:
       containers:
         - name: access-service
-          image: access-service-2-5:latest
+          image: access-service-2-6:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8085
