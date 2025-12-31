@@ -1,13 +1,14 @@
 package com.example.project.clients;
 
 import com.example.project.dto.UserDTO;
+import com.example.project.feign.FeignClientInterceptor;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
 
-@FeignClient(name = "auth-service", url = "${AUTH_SERVICE_URL}")
+@FeignClient(name = "auth-service", url = "${AUTH_SERVICE_URL}", configuration = FeignClientInterceptor.class)
 public interface AuthClient {
 
     @GetMapping("/api/users")

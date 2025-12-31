@@ -1,12 +1,11 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: access-service-1-8
+  name: access-service-2-5
 spec:
   selector:
-    app: access-service-1-8
+    app: access-service-2-5
   ports:
     - port: 8085
       targetPort: 8085
-      nodePort: 30085
-  type: NodePort
+  type: ClusterIP
