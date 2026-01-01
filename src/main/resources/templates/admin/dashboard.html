@@ -36,16 +36,16 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <a class="nav-link" href="/main" th:text="#{nav.home}">Home</a>
+                    <a class="nav-link" href="http://localhost:8082/main" th:text="#{nav.home}">Home</a>
                 </li>
                 <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <a class="nav-link" href="/tours" th:text="#{nav.catalog}">Catalog</a>
+                    <a class="nav-link" href="http://localhost:8082/catalog" th:text="#{nav.catalog}">Catalog</a>
                 </li>
                 <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <a class="nav-link" href="/about" th:text="#{nav.about}">About Us</a>
+                    <a class="nav-link" href="http://localhost:8082/about" th:text="#{nav.about}">About Us</a>
                 </li>
                 <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <a class="nav-link" href="/contact" th:text="#{nav.contact}">Contacts</a>
+                    <a class="nav-link" href="/http://localhost:8082/contact" th:text="#{nav.contact}">Contacts</a>
                 </li>
             </ul>
 
