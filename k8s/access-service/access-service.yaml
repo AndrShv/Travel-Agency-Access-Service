@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: access-service-3-5
+spec:
+  selector:
+    app: access-service-3-5
+  ports:
+    - port: 8085
+      targetPort: 8085
+  type: ClusterIP
