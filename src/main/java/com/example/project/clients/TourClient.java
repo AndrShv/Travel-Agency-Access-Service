@@ -8,22 +8,22 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
-@FeignClient(name = "tour-service")
+@FeignClient(name = "tour-service", url = "${TOUR_SERVICE_URL}")
 public interface TourClient {
 
-    @GetMapping("/internal/tours")
+    @GetMapping("/api/tours")
     List<TourDto> getAllTours();
 
-    @GetMapping("/internal/tours/{id}")
+    @GetMapping("/api/tours/{id}")
     TourDto getTourById(@PathVariable UUID id);
 
-    @PostMapping("/internal/tours")
+    @PostMapping("/api/tours")
     TourDto createTour(@RequestBody TourDto tourDto);
 
-    @PutMapping("/internal/tours/{id}")
+    @PutMapping("/api/tours/{id}")
     TourDto updateTour(@PathVariable UUID id, @RequestBody TourDto tourDto);
 
-    @DeleteMapping("/internal/tours/{id}")
+    @DeleteMapping("/api/tours/{id}")
     void deleteTour(@PathVariable UUID id);
 }
 
