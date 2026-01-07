@@ -79,12 +79,18 @@
                     <span th:text="#{language.current}">Language</span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end">
-                    <li th:each="locale : ${T(java.util.List).of('en', 'uk', 'de', 'fr', 'es', 'ru')}">
-                        <a class="dropdown-item" th:href="@{''(lang=${locale})}"
-                           th:classappend="${#locale.language == locale} ? 'active'">
-                            <span th:class="|flag-icon ${locale == 'en' ? '🇬🇧' : locale == 'uk' ? '🇺🇦' : locale == 'de' ? '🇩🇪' : locale == 'fr' ? '🇫🇷' : locale == 'es' ? '🇪🇸' : locale == 'ru' ? '🇷🇺' : ''}|"></span>
-                            <span th:text="#{lang.__${locale}__}">Language</span>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-globe me-1"></i>
+                            <span th:text="#{language.current}">Sprache</span>
                         </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" th:href="@{''(lang='en')}" th:classappend="${#locale.language == 'en'} ? 'active'">🇬🇧 English</a></li>
+                            <li><a class="dropdown-item" th:href="@{''(lang='uk')}" th:classappend="${#locale.language == 'uk'} ? 'active'">🇺🇦 Українська</a></li>
+                            <li><a class="dropdown-item" th:href="@{''(lang='de')}" th:classappend="${#locale.language == 'de'} ? 'active'">🇩🇪 Deutsch</a></li>
+                            <li><a class="dropdown-item" th:href="@{''(lang='fr')}" th:classappend="${#locale.language == 'fr'} ? 'active'">🇫🇷 Français</a></li>
+                            <li><a class="dropdown-item" th:href="@{''(lang='es')}" th:classappend="${#locale.language == 'es'} ? 'active'">🇪🇸 Español</a></li>
+                        </ul>
                     </li>
                 </ul>
             </div>

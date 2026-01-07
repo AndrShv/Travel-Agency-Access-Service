@@ -31,16 +31,23 @@ public class AdminController {
     // ----------------- DASHBOARD -----------------
     @GetMapping("/dashboard")
     public String dashboard(Model model) {
+
         List<TourDto> tours = tourClient.getAllTours();
         List<UserDTO> users = authClient.getAllUsers();
         List<BookingDto> bookings = bookingClient.getAllBookings();
 
+        log.info("Tours: {}", tours);
+        log.info("Users: {}", users);
+        log.info("Bookings: {}", bookings);
+
         model.addAttribute("tours", tours);
         model.addAttribute("totalUsers", users.size());
         model.addAttribute("activeTours", tours.size());
-        model.addAttribute("bookingsLastMonth", bookings.stream()
+        long bookingsLastMonth = bookings.stream()
+                .filter(b -> b.getBookingDate() != null)
                 .filter(b -> b.getBookingDate().isAfter(java.time.LocalDate.now().minusMonths(1)))
-                .count());
+                .count();
+        model.addAttribute("bookingsLastMonth", bookingsLastMonth);
 
         return "admin/dashboard";
     }
