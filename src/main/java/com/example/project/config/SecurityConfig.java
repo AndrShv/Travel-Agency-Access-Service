@@ -21,13 +21,13 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/error", "/login", "/css/**", "/js/**", "/images/**", "/webjars/**").permitAll()
+                        .requestMatchers("/error", "http://localhost:8081/auth/login", "/css/**", "/js/**", "/images/**", "/webjars/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/manager/**").hasRole("MANAGER")
+                        .requestMatchers("/manager/**").hasAnyRole("MANAGER", "ADMIN")
                         .anyRequest().authenticated()
                 )
-                .formLogin(form -> form.loginPage("/login").permitAll())
-                .logout(logout -> logout.logoutSuccessUrl("/login"))
+                .formLogin(form -> form.loginPage("http://localhost:8081/auth/login").permitAll())
+                .logout(logout -> logout.logoutSuccessUrl("http://localhost:8081/auth/login"))
                 .exceptionHandling(ex -> ex
                 .accessDeniedPage("/error")
                 .authenticationEntryPoint((request, response, authException) -> {
