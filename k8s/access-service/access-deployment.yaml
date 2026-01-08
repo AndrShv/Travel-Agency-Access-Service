@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: access-service-4-9
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: access-service-4-9
+  template:
+    metadata:
+      labels:
+        app: access-service-4-9
+    spec:
+      containers:
+        - name: access-service
+          image: access-service-4-9:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8085
+          env:
+            - name: AUTH_SERVICE_URL
+              value: "http://auth-service-1-9:8081"
+            - name: TOUR_SERVICE_URL
+              value: "http://home-service-4-0:8082"
+            - name: BOOKING_SERVICE_URL
+              value: "http://booking-service-1-4:7084"

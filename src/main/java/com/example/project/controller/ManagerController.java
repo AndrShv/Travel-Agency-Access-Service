@@ -4,6 +4,7 @@ package com.example.project.controller;
 import com.example.project.clients.AuthClient;
 import com.example.project.clients.BookingClient;
 import com.example.project.clients.TourClient;
+import com.example.project.dto.BookingDto;
 import com.example.project.dto.TourDto;
 import com.example.project.dto.UserDTO;
 import lombok.RequiredArgsConstructor;
@@ -111,6 +112,12 @@ public class ManagerController {
             e.printStackTrace();
             return "redirect:/manager/tours?error=true";
         }
+    }
+
+
+    @GetMapping("/message")
+    public String showMessageForm() {
+        return "manager/message";
     }
 
 
