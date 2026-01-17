@@ -7,6 +7,7 @@ import com.example.project.clients.TourClient;
 import com.example.project.dto.BookingDto;
 import com.example.project.dto.TourDto;
 import com.example.project.dto.UserDTO;
+import com.example.project.interfaces.MessageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -25,6 +26,7 @@ public class ManagerController {
     private final TourClient tourClient;
     private final AuthClient authClient;
     private final BookingClient bookingClient;
+    private final MessageService messagingService;
 
 
     @GetMapping("/tours")
@@ -116,11 +118,23 @@ public class ManagerController {
 
 
     @GetMapping("/message")
-    public String showMessageForm() {
+    public String writeToUser() {
         return "manager/message";
     }
 
+    @PostMapping("/message/send")
+    public String sendMessage(@RequestParam String recipientEmail,
+                              @RequestParam String messageSubject,
+                              @RequestParam String messageContent,
+                              org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
+        try {
+            messagingService.sendEmail(recipientEmail, messageSubject, messageContent);
+            redirectAttributes.addFlashAttribute("successMessage", "Message sent successfully!");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Failed to send message.");
+        }
 
-
+        return "redirect:/manager/message";
+    }
 }
 
