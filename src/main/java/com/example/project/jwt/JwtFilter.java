@@ -14,6 +14,7 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -21,6 +22,16 @@ import java.util.stream.Collectors;
 public class JwtFilter extends OncePerRequestFilter {
 
     private final JwtUtil jwtUtil;
+
+    private static final List<String> EXCLUDED_PATHS = Arrays.asList(
+            "/error",
+            "/login",
+            "/register",
+            "/css/",
+            "/js/",
+            "/images/",
+            "/webjars/"
+    );
 
     public JwtFilter(JwtUtil jwtUtil) {
         this.jwtUtil = jwtUtil;
@@ -32,22 +43,34 @@ public class JwtFilter extends OncePerRequestFilter {
                                     FilterChain filterChain)
             throws ServletException, IOException {
 
-        String token = extractJwtFromRequest(request);
+        String path = request.getRequestURI();
 
-        if (token != null && jwtUtil.validateToken(token)) {
-            String email = jwtUtil.getEmailFromToken(token);
-            List<String> authoritiesFromToken = jwtUtil.getAuthoritiesFromToken(token);
+        // Пропускаем публичные пути
+        if (EXCLUDED_PATHS.stream().anyMatch(path::startsWith)) {
+            filterChain.doFilter(request, response);
+            return;
+        }
 
-            var authorities = authoritiesFromToken.stream()
-                    .map(a -> new SimpleGrantedAuthority("ROLE_" + a))
-                    .collect(Collectors.toList());
+        try {
+            String token = extractJwtFromRequest(request);
 
-            var authentication = new UsernamePasswordAuthenticationToken(
-                    email, null, authorities
-            );
-            authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+            if (token != null && jwtUtil.validateToken(token)) {
+                String email = jwtUtil.getEmailFromToken(token);
+                List<String> authoritiesFromToken = jwtUtil.getAuthoritiesFromToken(token);
 
-            SecurityContextHolder.getContext().setAuthentication(authentication);
+                var authorities = authoritiesFromToken.stream()
+                        .map(a -> new SimpleGrantedAuthority("ROLE_" + a))
+                        .collect(Collectors.toList());
+
+                var authentication = new UsernamePasswordAuthenticationToken(
+                        email, null, authorities
+                );
+                authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+            }
+        } catch (Exception e) {
+            logger.error("Cannot set user authentication: {}", e);
         }
 
         filterChain.doFilter(request, response);
